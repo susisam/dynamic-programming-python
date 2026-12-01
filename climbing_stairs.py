@@ -1,4 +1,4 @@
-# Climbing Stairs (LeetCode 70)
+# Climbing Stairs
 # You can take 1 or 2 steps at a time.
 # How many different ways are there to reach step n?
 
