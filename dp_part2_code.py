@@ -78,6 +78,49 @@ def fewest(amount):
     return best[amount]
 
 
+# The same ideas written the other two ways, as shown in the video
+
+# memoization: save each answer in a notebook (a dictionary), look there first
+memo = {}
+
+def climb_memo(n):
+    if n == 1:
+        return 1
+    if n == 2:
+        return 2
+    if n == 3:
+        return 4
+    if n in memo:
+        return memo[n]
+    memo[n] = climb_memo(n - 1) + climb_memo(n - 2) + climb_memo(n - 3)
+    return memo[n]
+
+
+# tabulation: fill a table from the bottom up, no function calls itself
+def climb_table(n):
+    ways = [0] * (n + 1)
+    ways[0] = 1   # the ground
+    for step in range(1, n + 1):
+        for jump in (1, 2, 3):
+            if step - jump >= 0:
+                ways[step] += ways[step - jump]
+    return ways[n]
+
+
+# coin change with memoization
+coin_memo = {0: 0}
+
+def fewest_memo(amount):
+    if amount in coin_memo:
+        return coin_memo[amount]
+    best = float("inf")
+    for c in coins:
+        if c <= amount:
+            best = min(best, fewest_memo(amount - c) + 1)
+    coin_memo[amount] = best
+    return best
+
+
 if __name__ == "__main__":
     print("climb(5), steps of 1, 2 or 3:", climb(5))              # 13
     print("count_ways(5, [1, 2]):", count_ways(5, [1, 2]))        # 8
@@ -87,3 +130,6 @@ if __name__ == "__main__":
     print("rob(money):", rob(money))                              # 12
     print("cut_rod(4):", cut_rod(4))                              # 10
     print("fewest(6):", fewest(6))                                # 2
+    print("climb_memo(6):", climb_memo(6))                        # 24
+    print("climb_table(6):", climb_table(6))                      # 24
+    print("fewest_memo(6):", fewest_memo(6))                      # 2
