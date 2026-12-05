@@ -7,7 +7,7 @@
 # Run this file to see the answers from the video.
 
 
-# Problem 1: climb the stairs taking 1, 2 or 3 steps at a time
+# Problem 1: climb the stairs taking 1, 2 or 3 steps at a time *recursion version", DP versions are below
 def climb(n):
     if n == 1:
         return 1
